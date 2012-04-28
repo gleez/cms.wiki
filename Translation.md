@@ -77,7 +77,7 @@ To better understand the file structure here is a schema rather than a long text
 
 ###Setting language strings
 
-Your translated strings are added in their own language or culture files (See [[Internationalization Settings and file structure|Settings and file structure]]) 
+Your translated strings are added in their own language or culture files (See above) 
 
 **File format:**
 
