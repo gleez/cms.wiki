@@ -1,6 +1,7 @@
 ##Internationalization
 Internationalization files can be found in the i18n directories. These directories can be found in system, application or modules directories. Kohana's own internationalization files can be found in the system directory. 
 
+**Read More:** [http://blog.mixu.net/2010/11/11/kohana-3-i18n-tutorial/]
 ###The formats
 As of version 3.0.2 the language-region format is not the only (valid) option any more.
 The culture is the combination of the country and the language of the user 
