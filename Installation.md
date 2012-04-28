@@ -1,8 +1,3 @@
-Gleez CMS
-==========
-Version: 0.9.8
-Released: 2012
-
 Installation
 ------------
 
