@@ -4,6 +4,8 @@ GleezCMS is a user-friendly website content management system. With GleezCMS you
 
 With an emphasis on security and functionality, GleezCMS is a professional and robust system suitable for any business or organization website. Built on the PHP programming language and the MySQL database, GleezCMS delivers superb performance on any size website.
 
+### Installation [https://github.com/gleez/cms/wiki/Installation]
+
 ## Gleez CMS uses Kohana 3.2 as its foundational framework!
 
 Kohana 3 is an HMVC(Hierarchical Model View Controller) framework written on PHP that lets developers create web applications easier and faster. Perhaps you've heard of the MVC architectural pattern. Frameworks like Ruby on Rails, Django, CodeIgniter, CakePHP, and many others use MVC. Kohana 3 is a little different because it is using the HMVC pattern. HMVC is deemed as the "logical" evolution of MVC. HMVC can be quickly described as an MVC that can have children MVC's.
@@ -20,6 +22,9 @@ Kohana 3 is a lean and mean framework, it does nothing else but to provide devel
 * Content Blocks or Widgets
 * Extensions, Modules or Plugins
 * Themes and Layouts
+* Shotcodes
+* oAuth2 login via Google/Facebook/Windows
+* Resize images on fly with caching
 * Other Details like SEO, Media, etc.
 
 Website: [http://gleezcms.org](http://gleezcms.org)
