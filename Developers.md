@@ -1,4 +1,4 @@
-## Final preparing before pushing
+## Preparing before pushing
 
 ### For Unix/Linux Developers
 
