@@ -79,7 +79,7 @@ Then follow to widgets settings place `admin/widgets` and enable your widget.
 
 #### Create a view for Widget
 
-Given the example above, we need to create `/modules/gleez/views/widget/post/list.php`:
+Given the example above, we need to create `views/widget/post/list.php`:
 ```php
 <?php defined('SYSPATH') OR die('No direct script access.'); ?>
 
