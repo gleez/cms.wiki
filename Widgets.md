@@ -1,0 +1,78 @@
+### How to add new widgets
+
+At the moment we are adding widgets manually. You need walk a few easy steps:
+
+#### Install a widget
+
+Insert directly ths code into any controller (eg. `Welcome`) and run it:
+```php
+<?php defined('SYSPATH') OR die('No direct script access.');
+
+$widget = ORM::factory('widget');
+
+// name must be unique
+$widget->name = 'blog/recent';
+$widget->title = 'Recent Posts';
+$widget->module = 'post';
+$widget->save();
+```
+
+#### Create a class extends widget class
+
+```php
+<?php defined('SYSPATH') OR die('No direct script access.');
+/**
+ * Post Widget class
+ *
+ * @package    Gleez\Widget
+ * @author     Sergey Yakovlev - Gleez
+ * @copyright  (c) 2011-2012 Gleez Technologies
+ * @license	   http://gleezcms.org/license Gleez CMS License
+ */
+class Widget_Post extends Widget {
+
+	public function info() {}
+
+	public function form() {}
+
+	public function save(array $post) {}
+
+	public function delete(array $post) {}
+
+	public function render()
+	{
+		switch($this->name)
+		{
+			case 'recent':
+				return $this->recent_posts();
+			break;
+			default:
+				return;
+		}
+	}
+
+	/**
+	 * Get recent posts
+	 */
+	public function recent_posts()
+	{
+		$action = Request::current()->action();
+
+		// Dont show the widget on edit or delete actions
+		if($action == 'edit' OR $action == 'delete')
+		{
+			return FALSE;
+		}
+
+		$posts = ORM::factory('post')
+				->where('status', '=', 'publish')
+				->order_by('created', 'DESC')
+				->find_all();
+
+		return View::factory('post/widget/list')
+				->set('posts', $posts);
+	}
+}
+```
+
+Then follow to widgets settings place `admin/widgets` and enable your widget.
