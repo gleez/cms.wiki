@@ -76,3 +76,21 @@ class Widget_Post extends Widget {
 ```
 
 Then follow to widgets settings place `admin/widgets` and enable your widget.
+
+#### Create a view for Widget
+
+Given the example above, we need to create `/modules/gleez/views/widget/post/list.php`:
+```php
+<?php defined('SYSPATH') OR die('No direct script access.'); ?>
+
+<?php if(isset($posts)): ?>
+	<ul class="nav nav-tabs nav-stacked">
+		<?php foreach($posts as $post): ?>
+			<li class="widget-title">
+				<?php echo HTML::anchor(Route::get('post')->uri(array('id' => $post->id)), $post->title, array('hreflang' => $post->lang)); ?>
+			</li>
+		<?php endforeach; ?>
+	</ul>
+<?php endif; ?>
+
+```
