@@ -11,7 +11,7 @@ Insert directly ths code into any controller (eg. `Welcome`) and run it:
 $widget = ORM::factory('widget');
 
 // name must be unique
-$widget->name = 'blog/recent';
+$widget->name = 'post/recent';
 $widget->title = 'Recent Posts';
 $widget->module = 'post';
 $widget->save();
