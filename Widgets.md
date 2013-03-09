@@ -4,7 +4,7 @@ At the moment we are adding widgets manually. You need walk a few easy steps:
 
 #### Install a widget
 
-Insert directly ths code into any controller (eg. `Welcome`) and run it:
+Insert directly this code into any controller (eg. `Welcome`) and run it:
 ```php
 <?php defined('SYSPATH') OR die('No direct script access.');
 
