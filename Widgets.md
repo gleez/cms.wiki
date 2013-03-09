@@ -27,7 +27,7 @@ $widget->save();
  * @package    Gleez\Widget
  * @author     Sergey Yakovlev - Gleez
  * @copyright  (c) 2011-2012 Gleez Technologies
- * @license	   http://gleezcms.org/license Gleez CMS License
+ * @license    http://gleezcms.org/license Gleez CMS License
  */
 class Widget_Post extends Widget {
 
