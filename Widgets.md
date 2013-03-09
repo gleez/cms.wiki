@@ -94,3 +94,19 @@ Given the example above, we need to create `views/widget/post/list.php`:
 <?php endif; ?>
 
 ```
+
+#### Cleanup
+
+Do not forget to remove the code that we used previously
+
+```php
+<?php defined('SYSPATH') OR die('No direct script access.');
+
+$widget = ORM::factory('widget');
+
+// name must be unique
+$widget->name = 'post/recent';
+$widget->title = 'Recent Posts';
+$widget->module = 'post';
+$widget->save();
+```
