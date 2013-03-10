@@ -110,3 +110,7 @@ $widget->title = 'Recent Posts';
 $widget->module = 'post';
 $widget->save();
 ```
+
+#### Static
+
+For static widgets, you can add directly from `admin/widgets/add`
