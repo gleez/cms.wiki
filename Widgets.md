@@ -19,6 +19,8 @@ $widget->save();
 
 #### Create a class extends widget class
 
+File `classes/widget/post.php`:
+
 ```php
 <?php defined('SYSPATH') OR die('No direct script access.');
 /**
