@@ -113,6 +113,41 @@ $widget->module = 'post';
 $widget->save();
 ```
 
-#### Static
+#### Adding static widget
 
 For static widgets, you can add directly from `admin/widgets/add`
+
+
+#### For module developers
+
+Also you can automatically create widgets in your module installer.
+For example:
+```php
+<?php defined('SYSPATH') OR die('No direct script access.');
+
+class Installer {
+
+	// some code
+
+	public static function install()
+	{
+		$widget = ORM::factory('widget');
+
+		$widget->name = 'post/recent';
+		$widget->title = 'Recent Posts';
+		$widget->module = 'post';
+
+		try
+		{
+			$widget->save();
+		}
+		catch (ORM_Validation_Exception $e)
+		{
+			$errors =  $e->errors('models', TRUE);
+		}
+
+		// some code
+
+	}
+
+```
