@@ -52,3 +52,9 @@ We create the documentation together with the community and other Gleez users/de
 - [dishuostec](https://github.com/dishuostec) - Code, Chinese i18n
 
 Now that you're here, why not start contributing as well? :)
+Issues and pull requests are always welcome.
+
+
+***
+
+_Gleez Team_ &mdash; _March 16th 2013_
