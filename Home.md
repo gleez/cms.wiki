@@ -39,10 +39,24 @@ Gleez has an official website: [http://gleezcms.org](http://gleezcms.org) and Fa
 
 We create the documentation together with the community and other Gleez users/developers. Below are the pages that are already created.
 
-* [Installation](Installation) &mdash; About installation
+
+### Index
+
+#### D
 * [Developers](Developers) &mdash; Developers TODO
+
+#### I
+* [Installation](Installation) &mdash; About installation
+
+#### L
+* [License](License) &mdash; Gleez CMS License
+
+#### T
 * [Translation](Translation) &mdash; About I18n
+
+#### W
 * [Widgets](Widgets) &mdash; How to add new widgets
+
 
 
 ## Contributors
