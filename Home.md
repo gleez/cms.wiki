@@ -43,19 +43,19 @@ We create the documentation together with the community and other Gleez users/de
 ### Index
 
 #### D
-* [Developers](Developers) &mdash; Developers TODO
+* [Developers](wiki/Developers) &mdash; Developers TODO
 
 #### I
-* [Installation](Installation) &mdash; About installation
+* [Installation](wiki/Installation) &mdash; About installation
 
 #### L
-* [License](License) &mdash; Gleez CMS License
+* [License](wiki/License) &mdash; Gleez CMS License
 
 #### T
-* [Translation](Translation) &mdash; About I18n
+* [Translation](wiki/Translation) &mdash; About I18n
 
 #### W
-* [Widgets](Widgets) &mdash; How to add new widgets
+* [Widgets](wiki/Widgets) &mdash; How to add new widgets
 
 
 
