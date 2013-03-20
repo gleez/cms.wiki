@@ -135,10 +135,10 @@ class Installer {
 	public static function install()
 	{
             // Creates Widget
-            Installer::_install_widget();
+            self::_install_widget();
 
             // Create Menu item
-            Installer::_install_menu();
+            self::_install_menu();
 
             // Your some code
             // ...
