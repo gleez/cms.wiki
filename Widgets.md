@@ -127,27 +127,49 @@ For example:
 
 class Installer {
 
-	// some code
-
+	/**
+	 * Install a module
+	 *
+	 * @see     Module::install
+	 */
 	public static function install()
 	{
-		$widget = ORM::factory('widget');
+            // Creates Widget
+            Installer::_install_widget();
 
-		$widget->name = 'post/recent';
-		$widget->title = 'Recent Posts';
-		$widget->module = 'post';
+            // Create Menu item
+            Installer::_install_menu();
 
-		try
-		{
-			$widget->save();
-		}
-		catch (ORM_Validation_Exception $e)
-		{
-			$errors =  $e->errors('models', TRUE);
-		}
-
-		// some code
+            // Your some code
+            // ...
 
 	}
 
+    /**
+     * Install widget
+     */
+    protected static function _install_widget ()
+    {
+        $widget = ORM::factory('widget');
+
+        // Widget name
+        $widget->name = 'blog/favorite';
+
+        $widget->title = 'Favorites Blogs';
+        $widget->module = 'blog';
+
+        try
+        {
+            $widget->save();
+            Kohana::$log->add(LOG::NOTICE, 'Favorites Blogs Widget installation was successful');
+        }
+        catch (ORM_Validation_Exception $e)
+        {
+            Message::error(__('An error occurred while creating Favorites Blogs Widget. Message: :msg',
+                array(':msg' => $e->getMessage()))
+            );
+            Kohana::$log->add(LOG::ERROR, 'An error occurred while creating Slider Widget');
+            return;
+        }
+    }
 ```
