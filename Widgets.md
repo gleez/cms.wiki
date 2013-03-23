@@ -173,3 +173,5 @@ class Installer {
         }
     }
 ```
+
+For more information see [Gleez Modules HowTo](wiki/Modules).
