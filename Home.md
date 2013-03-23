@@ -51,6 +51,9 @@ We create the documentation together with the community and other Gleez users/de
 #### L
 * [License](wiki/License) &mdash; Gleez CMS License
 
+#### M
+* [Modules](wiki/Modules) &mdash; Gleez Modules HowTo
+
 #### T
 * [Translation](wiki/Translation) &mdash; About I18n
 
