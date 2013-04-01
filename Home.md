@@ -67,7 +67,6 @@ We create the documentation together with the community and other Gleez users/de
 * [Widgets](wiki/Widgets) &mdash; How to add new widgets
 
 
-
 ## Contributors
 
 - [Sandeep Sangamreddi](https://github.com/sandeepone) - Code, Idea, Design
@@ -80,4 +79,4 @@ Issues and pull requests are always welcome.
 
 ***
 
-_Gleez Team_ &mdash; _March 23th 2013_
+_Gleez Team_ &mdash; _April 2nd 2013_
