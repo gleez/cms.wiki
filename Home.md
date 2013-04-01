@@ -60,6 +60,9 @@ We create the documentation together with the community and other Gleez users/de
 #### T
 * [Translation](wiki/Translation) &mdash; About I18n
 
+#### V
+* [Versioning](wiki/Versioning) &mdash; About Gleez Versioning
+
 #### W
 * [Widgets](wiki/Widgets) &mdash; How to add new widgets
 
