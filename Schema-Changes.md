@@ -1,7 +1,11 @@
-The mysql Schema Changes:
+## The MySQL Schema Changes:
 
-```ALTER TABLE `modules` CHANGE `version` `version` DECIMAL( 10, 2 ) NOT NULL DEFAULT '0.00';
+### How to change the database schema, if you have version 0.9.9.2 or higher
+
+```sql
+ALTER TABLE `modules` CHANGE `version` `version` DECIMAL( 10, 2 ) NOT NULL DEFAULT '0.00';
 ALTER TABLE `sessions` CHANGE `contents` `contents` LONGTEXT CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL;
 ALTER TABLE `users` ADD `homepage` VARCHAR( 255 ) NULL AFTER `dob`;
 ALTER TABLE `widgets` ADD `icon` varchar(255) DEFAULT 'icon-none';
 ```
+
