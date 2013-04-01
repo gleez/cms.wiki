@@ -1,10 +1,11 @@
 Installation
 ------------
 
-Please visit http://gleezcms.org/guide/gleez/gleez.introduction/ for
+Please visit [Gleez Introduction Page](http://gleezcms.org/guide/gleez/gleez.introduction) for
 the most up-to-date version of these instructions.
 
-Instructions last updated: April 1st 2013
+Instructions last updated: April 2st 2013
+
 
 Requirements
 ------------
@@ -14,37 +15,40 @@ Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
 #### Tested PHP versions:
 * > 5.2.10
 * > 5.3.6
-* > 5.4.3
+* > 5.4.13
 
-#### Webservers:
-Apache 2.2 +
-Nginx 1.0 +
+#### Web servers:
+* Apache 2.2 or higher
+* Nginx 1.0 or higher
+
 
 First-time Installation
 -----------------------
 
- 1. Download the latest version of Gleez CMS.
- 2. Create a database called `gleezcms` in phpMyAdmin (or equivalent).
- 3. Upload the contents of the `gleezcms` folder to your server.
- 4. Files should have permissions set to 644 and folders should be set to 755,
-    except...
- 5. Set `/application/cache` and its sub-folders to 777
- 6. Set `/application/logs` and its sub-folders to 777
- 7. Set `/application/media` and its sub-folders to 777
- 8. Set `/application/config` and its sub-folders to 777
- 9. Set `/media` and its sub-folders to 777
- 10. Go to `http://example.com/` and follow the steps
- 11. When finished, change the admin password.
+1. Download the [latest version](https://github.com/gleez/cms/archive/master.zip) of Gleez CMS.
+2. Create a database called `gleezcms` in [phpMyAdmin](http://www.phpmyadmin.net/), [Adminer](http://www.adminer.org/) or equivalent.
+3. Upload the contents of the `gleezcms` folder to your server.
+4. <u>If your operating system is based on access rights, such as Linux or UNIX</u>
+  * Files should have permissions set to 644 and folders should be set to 755, except...
+  * Set `/application/cache` and its sub-folders to 777
+  * Set `/application/logs` and its sub-folders to 777
+  * Set `/application/media` and its sub-folders to 777
+  * Set `/application/config` and its sub-folders to 777
+  * Set `/media` and its sub-folders to 777
+5. Go to `http://example.com/` and follow the steps
+6. When finished, change the admin password.
+
 
 ### Git Clone Installation
 
-```
+```sh
 git clone https://github.com/gleez/cms.git gleezcms
 cd gleezcms
 git submodule init
 git submodule update
 ```
 Follow from step 2 of the above instructions
+
 
 Setting up your site
 --------------------
@@ -58,11 +62,12 @@ Setting up your site
  6. Click the site title to view your changes.
 
 
-Friendly URLS
+Friendly URLs
 -------------
 
-If you want to use friendly urls, rename `htaccess` to `.htaccess`, and
+If you want to use friendly urls and Apache HTTP Server, rename `dot.htaccess` to `.htaccess`, and
 edit it according to the instructions within the htaccess file if any.
+
 
 Troubleshooting
 ---------------
@@ -70,4 +75,4 @@ Troubleshooting
 If you're having trouble installing Gleez, please post your questions with as
 much detail as possible in the issues Thanks.
 
-Make sure the application/cache and application/logs directories are writable by the web server.
+Make sure the `application/cache` and `application/logs` directories are writable by the web server.
