@@ -1,4 +1,9 @@
-For transparency and insight into our release cycle, and for striving to maintain backward compatibility, Gleez will be maintained under the Semantic Versioning guidelines as much as possible.
+### Introduction
+
+For transparency and insight into our release cycle, and for striving to maintain backward compatibility, Gleez used a simple set of rules and requirements that dictate how version numbers are assigned and incremented. This set of rules is named **Semantic Versioning**.
+
+
+### How is it used in practice
 
 Releases will be numbered with the following format:
 
@@ -10,4 +15,9 @@ And constructed with the following guidelines:
 * New additions without breaking backward compatibility bumps the minor (and resets the patch)
 * Bug fixes and misc changes bumps the patch
 
-For more information on SemVer, please visit [http://semver.org/](http://semver.org/).
+
+### Links
+
+* [Semantic Versioning ](http://semver.org/)
+* [RFC 2119](http://www.ietf.org/rfc/rfc2119.txt)
+* [Wikipedia &mdash; Software versioning](http://en.wikipedia.org/wiki/Software_versioning)
