@@ -31,3 +31,12 @@ For more information, and to find other solutions see [git-config(1) Manual Page
 - If the commit is about a new translation, the commit message must begin with the keyword 'New translation' 
 
 Use "Fixed issue #2565:" where ever possible if an issue is opened in github.
+
+Examples:
+```
+git commit -m "Fixed issue #2565: short issue description"
+git commit -m "Updated feature: short feature description"
+git commit -m "Updated translation: short description"
+git commit -m "New translation: short description"
+git commit -m "New feature: short_feature_description"
+```
