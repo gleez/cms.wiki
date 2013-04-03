@@ -13,9 +13,9 @@ Requirements
 Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
 
 #### Tested PHP versions:
-* > 5.2.10
-* > 5.3.6
-* > 5.4.3
+* 5.2.10 or higher
+* 5.3.6  or higher
+* 5.4.3  or higher
 
 #### Web servers:
 * Apache 2.2 or higher
