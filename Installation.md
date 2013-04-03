@@ -21,6 +21,19 @@ Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
 * Apache 2.2 or higher
 * Nginx 1.0 or higher
 
+#### Mysql servers:
+* MySQL 5.1
+* MySQL 5.5
+
+#### Recommended:
+* PHP 5.4 +
+* MySQL 5.5 +
+
+#### High Performance:
+* APC cache (http://pecl.php.net/package/APC)
+* Memcached (http://memcached.org/)
+* Varnish (https://www.varnish-cache.org/)
+* Pagespeed (https://developers.google.com/speed/docs/mod_pagespeed/download)
 
 First-time Installation
 -----------------------
