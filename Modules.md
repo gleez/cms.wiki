@@ -93,9 +93,6 @@ class Slider_Installer extends Slider {
 			// Remove module
 			DB::delete('slider')->execute();
 
-			// Remove table
-			DB::delete('slider')->execute();
-
 			// Remove widget
 			Widgets::uninstall('slider');
 
