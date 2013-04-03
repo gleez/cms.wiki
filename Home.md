@@ -75,8 +75,3 @@ We create the documentation together with the community and other Gleez users/de
 
 Now that you're here, why not start contributing as well? :)
 Issues and pull requests are always welcome.
-
-
-***
-
-_Gleez Team_ &mdash; _April 2nd 2013_
