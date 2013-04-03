@@ -1,8 +1,8 @@
 ### How to add new widgets
 
-At the moment we are adding widgets manually. You need walk a few easy steps:
+Now Gleez support two ways for adding new widget. You need walk a few easy steps:
 
-#### Install a widget
+##### Adding widgets manually
 
 Insert directly this code into any controller (eg. `Welcome`) and run it:
 ```php
@@ -15,6 +15,15 @@ $widget->name = 'post/recent';
 $widget->title = 'Recent Posts';
 $widget->module = 'post';
 $widget->save();
+```
+
+##### Install the widget into database during module install
+```php
+<?php defined('SYSPATH') OR die('No direct script access.');
+
+...
+
+Widgets::install(array('name' => 'post/recent', 'title' => 'Recent Posts'), 'post');
 ```
 
 #### Create a class extends widget class
@@ -94,23 +103,17 @@ Given the example above, we need to create `views/widget/post/list.php`:
 		<?php endforeach; ?>
 	</ul>
 <?php endif; ?>
-
 ```
 
 #### Cleanup
 
-Do not forget to remove the code that we used previously
-
+Don't forget to delete the widgets during the removal of the module
 ```php
 <?php defined('SYSPATH') OR die('No direct script access.');
 
-$widget = ORM::factory('widget');
+...
 
-// name must be unique
-$widget->name = 'post/recent';
-$widget->title = 'Recent Posts';
-$widget->module = 'post';
-$widget->save();
+Widgets::uninstall('post');
 ```
 
 #### Adding static widget
@@ -134,8 +137,8 @@ class Installer {
 	 */
 	public static function install()
 	{
-            // Creates Widget
-            self::_install_widget();
+            // Install the widget into database during module install
+            Widgets::install(array('name' => 'post/recent', 'title' => 'Recent Posts'), 'post');
 
             // Create Menu item
             self::_install_menu();
@@ -144,34 +147,6 @@ class Installer {
             // ...
 
 	}
-
-    /**
-     * Install widget
-     */
-    protected static function _install_widget ()
-    {
-        $widget = ORM::factory('widget');
-
-        // Widget name
-        $widget->name = 'blog/favorite';
-
-        $widget->title = 'Favorites Blogs';
-        $widget->module = 'blog';
-
-        try
-        {
-            $widget->save();
-            Kohana::$log->add(LOG::NOTICE, 'Favorites Blogs Widget installation was successful');
-        }
-        catch (ORM_Validation_Exception $e)
-        {
-            Message::error(__('An error occurred while creating Favorites Blogs Widget. Message: :msg',
-                array(':msg' => $e->getMessage()))
-            );
-            Kohana::$log->add(LOG::ERROR, 'An error occurred while creating Slider Widget');
-            return;
-        }
-    }
 ```
 
 For more information see [Gleez Modules HowTo](Modules).
