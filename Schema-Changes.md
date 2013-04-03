@@ -10,7 +10,7 @@ ALTER TABLE `widgets` ADD `icon` varchar(255) DEFAULT 'icon-none';
 ALTER TABLE `users` ADD bio varchar(800) DEFAULT NULL;
 ```
 
-### 0.9.11 or older
+#### 0.9.11 or older
 
 ```sql
 ALTER TABLE `users` ADD `bio` varchar(800) COLLATE 'utf8_general_ci' NULL AFTER `homepage`;
