@@ -28,14 +28,14 @@ zh-Hant-HK
 ###Locale setting
 
 The default time zone is set in the bootstrap.php:
-~~~ini
+```ini
 date_default_timezone_set('America/Chicago');
-~~~
+```
 
 The default culture is 'en-us'. To change it you should add a line in the boostrap:
-~~~php
+```php
 i18n::lang('en-gb');  // sets the language to english and the country to Great-Britain
-~~~
+```
 
 To better understand the file structure here is a schema rather than a long text.
 
@@ -84,7 +84,7 @@ Your translated strings are added in their own language or culture files (See ab
 **For french speaking people all around the world**
 
 _/application/i18n/fr.php/_
-~~~php
+```php
 <?php defined('SYSPATH') or die('No direct script access.');
 
 return array
@@ -92,26 +92,26 @@ return array
 	'French' => 'Français',
 	'Hello, world!' => 'Bonjour, monde!',
 ); //End of application/i18n/fr.php
-~~~
+```
 
 **For french speaking people in canada**
 
 _/application/i18n/fr/ca.php/_
-~~~php
+```php
 <?php defined('SYSPATH') or die('No direct script access.');
 
 return array
 (
 	'Hello, world!' => 'Bonjour, Canada!',
 ); //End of application/i18n/fr/ca.php
-~~~
+```
 
 ###Retrieving language strings
 Translated strings can be retrieved by using I18n::get()
 The function will return an identical string if the given one was not found in i18n files following the current language set in Kohana.
 
 **Example**
-~~~php
+```php
 I18n::lang('fr');
 echo I18n::get('Hello, world!');
 //will outputs: Bonjour, monde!
@@ -123,4 +123,4 @@ echo I18n::get('Hello, world!');
 I18n::lang('fr');
 echo I18n::get('Hello, myself!');
 //will outputs: Hello, myself!
-~~~
+```
