@@ -3,11 +3,10 @@
 #### 0.9.9.2 or older
 
 ```sql
-ALTER TABLE `modules` CHANGE `version` `version` DECIMAL( 10, 2 ) NOT NULL DEFAULT '0.00';
+ALTER TABLE `modules` CHANGE `version` `version` DECIMAL(10, 2) NOT NULL DEFAULT '0.00';
 ALTER TABLE `sessions` CHANGE `contents` `contents` LONGTEXT CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL;
-ALTER TABLE `users` ADD `homepage` VARCHAR( 255 ) NULL AFTER `dob`;
+ALTER TABLE `users` ADD `homepage` VARCHAR(255) NULL AFTER `dob`;
 ALTER TABLE `widgets` ADD `icon` varchar(255) DEFAULT 'icon-none';
-ALTER TABLE `users` ADD bio varchar(800) DEFAULT NULL;
 ```
 
 #### 0.9.11 or older
