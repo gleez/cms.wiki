@@ -17,7 +17,7 @@ $widget->module = 'post';
 $widget->save();
 ```
 
-##### Install the widget into database during module install
+##### Install the widget with Widgets::install method
 ```php
 <?php defined('SYSPATH') OR die('No direct script access.');
 
