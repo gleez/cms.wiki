@@ -25,8 +25,9 @@ class Slider_Installer extends Slider {
 	 * @uses    Module::set_version
 	 * @uses    Message::critical
 	 * @uses    Cache::instance
+	 * @uses    Widgets::install
+	 *
 	 * @see     Module::install
-	 * @throws  Kohana_Exception
 	 */
 	public static function install()
 	{
@@ -62,8 +63,8 @@ class Slider_Installer extends Slider {
 				Message::critical($e->getMessage());
 			}
 
-            // Create Widget
-            self::_install_widget();
+			// Install the widget into database during module install
+			Widgets::install(array('name' => 'slider/show', 'title' => 'Slider'), 'slider');
 
 			// Set module version
 			Module::set_version('slider', Slider::VERSION);
@@ -75,17 +76,31 @@ class Slider_Installer extends Slider {
 	}
 
 	/**
-	 * Uninstall a deactivated module.
+	 * Uninstall a deactivated module
 	 *
 	 * @uses  DB::delete
+	 * @uses  Widgets::uninstall
 	 * @uses  Message::critical
+	 * @uses  Cache::instance
+	 * @uses  Cache::delete_all
+	 *
 	 * @see   Module::uninstall
 	 */
 	public static function uninstall()
 	{
 		try
 		{
+			// Remove module
 			DB::delete('slider')->execute();
+
+			// Remove table
+			DB::delete('slider')->execute();
+
+			// Remove widget
+			Widgets::uninstall('slider');
+
+			// Delete menu cache
+			Cache::instance('slider')->delete_all();
 		}
 		catch (Database_Exception $e)
 		{
@@ -148,34 +163,6 @@ class Slider_Installer extends Slider {
 		}
 	}
 
-    /**
-     * Install widget
-     */
-    protected static function _install_widget ()
-    {
-        $widget = ORM::factory('widget');
-
-        // Widget name
-        $widget->name = 'slider/show';
-
-        $widget->title = 'Slider';
-        $widget->module = 'slider';
-
-        try
-        {
-            $widget->save();
-            Kohana::$log->add(LOG::NOTICE, 'Slider Widget installation was successful');
-        }
-        catch (ORM_Validation_Exception $e)
-        {
-            Message::error(__('An error occurred while creating Slider Widget. Message: :msg',
-                array(':msg' => $e->getMessage()))
-            );
-            Kohana::$log->add(LOG::ERROR, 'An error occurred while creating Slider Widget');
-
-            return;
-        }
-    }
 }
 
 ```
