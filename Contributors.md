@@ -1,5 +1,4 @@
-Thanks to the efforts of these people Gleez CMS continues to develop:
-*in order of occurrence in the project*
+Thanks to the efforts of these people Gleez CMS continues to develop in order of occurrence in the project:
 
 - [Sandeep Sangamreddi](https://github.com/sandeepone) - Code, Idea, Design
 - [Sergey Yakovlev](https://github.com/sergeyklay) - Code, Russian i18n
