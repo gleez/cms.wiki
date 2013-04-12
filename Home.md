@@ -47,6 +47,7 @@ We create the documentation together with the community and other Gleez users/de
 
 #### C
 * [Contributors](wiki/Contributors) &mdash; Gleez Contributors
+
 #### I
 * [Installation](wiki/Installation) &mdash; About installation
 
