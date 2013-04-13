@@ -4,7 +4,7 @@ Installation
 Please visit [Gleez Introduction Page](http://gleezcms.org/guide/gleez/gleez.introduction) for
 the most up-to-date version of these instructions.
 
-Instructions last updated: April 2nd 2013
+Instructions last updated: April 13th 2013
 
 
 Requirements
@@ -90,7 +90,7 @@ In **application/bootstrap.php**
     -- change to --
     'base_url'   => 'http://example.com/subfolder/',
 
-Please use full aboslute url in base_url when running in subfolder is madatory.
+Please use full aboslute url in base_url when running in subfolder is mandatory.
 
 Friendly URLs
 -------------
