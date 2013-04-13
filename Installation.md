@@ -74,6 +74,23 @@ Setting up your site
  5. Edit settings for each widget listed in the sidebar under widgets.
  6. Click the site title to view your changes.
 
+#### Putting Gleez in a subfolder
+
+If Gleez is not in the root of the server we need to change some files.  Lets say we are putting gleez in a subfolder called "subfolder"
+
+In **.htaccess**
+
+    RewriteBase /
+    -- change to --
+    RewriteBase /subfolder
+  
+In **application/bootstrap.php**
+   
+    'base_url'   => '/',
+    -- change to --
+    'base_url'   => 'http://example.com/subfolder/',
+
+Please use full aboslute url in base_url when running in subfolder is madatory.
 
 Friendly URLs
 -------------
