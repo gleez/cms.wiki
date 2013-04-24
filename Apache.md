@@ -1,4 +1,5 @@
 ```
+
 # Set environment variables (Optional)
 # SetEnv KOHANA_ENV development
 # SetEnv KOHANA_ENV production
@@ -19,9 +20,10 @@ AddCharset utf-8 .atom .css .js .json .rss .vtt .xml
 
 # Start rewrite engine
 <IfModule mod_rewrite.c>
-	# If your web host doesn't allow the FollowSymlinks option, you may need to
+	# If your web host does not allow the FollowSymlinks option, you may need to
 	# comment it out and use `Options +SymLinksIfOwnerMatch`, but be aware of the
 	# performance impact: http://goo.gl/Mluzd
+
 	Options +FollowSymlinks
 	# Options +SymLinksIfOwnerMatch
 
@@ -58,4 +60,5 @@ AddCharset utf-8 .atom .css .js .json .rss .vtt .xml
 		Header set Access-Control-Allow-Origin "*"
 	</FilesMatch>
 </IfModule>
+
 ```
