@@ -43,11 +43,11 @@ server {
 		try_files $uri $uri/ @gleez;
 	}
 
-	# pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
+	# Pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
 	location ~ \.php$ {
 		fastcgi_index index.php;
-		#fastcgi_param KOHANA_ENV production;
-		# fastcgi_param   KOHANA_ENV development;
+		#fastcgi_param  KOHANA_ENV production;
+		#fastcgi_param  KOHANA_ENV development;
 
 		#fastcgi_pass    unix:/run/php5-fpm.sock;
 		fastcgi_pass   127.0.0.1:9000;
