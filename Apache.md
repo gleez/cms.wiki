@@ -18,6 +18,11 @@ AddCharset utf-8 .atom .css .js .json .rss .vtt .xml
 	Deny From All
 </Files>
 
+# Add Gzip Support
+<ifmodule mod_deflate.c>
+   AddOutputFilterByType DEFLATE text/text text/html text/plain text/xml text/css application/x-javascript application/javascript text/javascript
+</ifmodule>
+
 # Start rewrite engine
 <IfModule mod_rewrite.c>
 	# If your web host does not allow the FollowSymlinks option, you may need to
