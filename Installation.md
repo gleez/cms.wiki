@@ -1,14 +1,11 @@
-Installation
-------------
+### Installation
 
 Please visit [Gleez Introduction Page](http://gleezcms.org/guide/gleez/gleez.introduction) for
 the most up-to-date version of these instructions.
 
 Instructions last updated: April 13th 2013
 
-
-Requirements
-------------
+### Requirements
 
 Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
 
@@ -35,8 +32,7 @@ Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
 * Varnish (https://www.varnish-cache.org/)
 * Pagespeed (https://developers.google.com/speed/docs/mod_pagespeed/download)
 
-First-time Installation
------------------------
+### First-time Installation
 
 1. Download the [latest version](https://github.com/gleez/cms/archive/master.zip) of Gleez CMS.
 2. Create a database called `gleezcms` in [phpMyAdmin](http://www.phpmyadmin.net/), [Adminer](http://www.adminer.org/) or equivalent.
@@ -63,8 +59,7 @@ git submodule update
 Follow from step 2 of the above instructions
 
 
-Setting up your site
---------------------
+### Setting up your site
 
  1. Log into Admin and go to **Admin -> Settings**
  2. Change the settings as appropriate.
@@ -84,6 +79,12 @@ In **.htaccess**
     -- change to --
     RewriteBase /subfolder
   
+and
+
+    RewriteRule ^(.*)index.php$ /$1 [R=301,L]
+    -- change to --
+    RewriteRule ^(.*)index.php$ /subfolder/$1 [R=301,L]
+
 In **application/bootstrap.php**
    
     'base_url'   => '/',
@@ -92,15 +93,13 @@ In **application/bootstrap.php**
 
 Please use full aboslute url in base_url when running in subfolder is mandatory.
 
-Friendly URLs
--------------
+### Friendly URLs
 
 If you want to use friendly urls and Apache HTTP Server, rename `dot.htaccess` to `.htaccess`, and
 edit it according to the instructions within the htaccess file if any.
 
 
-Troubleshooting
----------------
+### Troubleshooting
 
 If you're having trouble installing Gleez, please post your questions with as
 much detail as possible in the issues Thanks.
