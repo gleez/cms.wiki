@@ -3,8 +3,6 @@
 Please visit [Gleez Introduction Page](http://gleezcms.org/guide/gleez/gleez.introduction) for
 the most up-to-date version of these instructions.
 
-Instructions last updated: April 13th 2013
-
 ### Requirements
 
 Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
