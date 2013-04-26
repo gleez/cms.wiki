@@ -42,6 +42,9 @@ We create the documentation together with the community and other Gleez users/de
 
 ### Index
 
+#### A
+* [Apache Config](wiki/Apache) &mdash; Apache Config Example
+
 #### D
 * [Developers](wiki/Developers) &mdash; Developers TODO
 
@@ -57,6 +60,9 @@ We create the documentation together with the community and other Gleez users/de
 #### M
 * [Modules](wiki/Modules) &mdash; Gleez Modules HowTo
 
+####
+* [Nginx Config](wiki/Nginx) &mdash; Nginx Config Example
+
 #### S
 * [Schema Changes](wiki/Schema-Changes) &mdash; How to change the database schema, if you have version 0.9.9.2 or higher
 
@@ -68,14 +74,3 @@ We create the documentation together with the community and other Gleez users/de
 
 #### W
 * [Widgets](wiki/Widgets) &mdash; How to add new widgets
-
-
-## Contributors
-
-- [Sandeep Sangamreddi](https://github.com/sandeepone) - Code, Idea, Design
-- [Sergey Yakovlev](https://github.com/sergeyklay) - Code, Russian i18n
-- [dishuostec](https://github.com/dishuostec) - Code, Chinese i18n
-- [Calemsw](https://github.com/Calemsw) - Italian i18n
-
-Now that you're here, why not start contributing as well? :)
-Issues and pull requests are always welcome.
