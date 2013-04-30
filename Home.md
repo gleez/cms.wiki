@@ -9,8 +9,9 @@ With an emphasis on security and functionality, [Gleez CMS](http://gleezcms.org)
 
 ## Gleez CMS uses Kohana 3.2 as its foundational framework!
 
-[Kohana](http://kohanaframework.org/) 3 is an HMVC ([Hierarchical Model View Controller](http://en.wikipedia.org/wiki/HMVC)) framework written on [PHP](http://php.net) that lets developers create web applications easier and faster. Perhaps you've heard of the MVC architectural pattern. Frameworks like [Ruby on Rails](http://rubyonrails.org), [Django](https://www.djangoproject.com), [CodeIgniter](http://ellislab.com/codeigniter), [CakePHP](http://cakephp.org/), and many others use MVC. [Kohana](http://kohanaframework.org/) 3 is a little different because it is using the HMVC pattern. HMVC is deemed as the "logical" evolution of MVC. HMVC can be quickly described as an MVC that can have children MVC's.
+[Kohana](http://kohanaframework.org/) 3 is an HMVC ([Hierarchical Model View Controller](http://en.wikipedia.org/wiki/HMVC)) framework written on [PHP](http://php.net) that lets developers create web applications easier and faster. Perhaps you've heard of the MVC architectural pattern. Frameworks like [Ruby on Rails](http://rubyonrails.org), [Django](https://www.djangoproject.com), [CodeIgniter](http://ellislab.com/codeigniter), [CakePHP](http://cakephp.org/), [Yii framework](http://www.yiiframework.com/), [Zend Framework](http://framework.zend.com/) and many others use MVC. [Kohana](http://kohanaframework.org/) 3 is a little different because it is using the HMVC pattern. HMVC is deemed as the "logical" evolution of MVC. HMVC can be quickly described as an MVC that can have children MVC's.
 
+Opportunities you gain with Gleez CMS expands literally every day!
 
 ## What is Gleez then?
 
