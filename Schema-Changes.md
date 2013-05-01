@@ -14,3 +14,8 @@ ALTER TABLE `widgets` ADD `icon` varchar(255) DEFAULT 'icon-none';
 ```sql
 ALTER TABLE `users` ADD `bio` varchar(800) COLLATE 'utf8_general_ci' NULL AFTER `homepage`;
 ```
+
+#### 0.9.17 or older
+```sql
+DELETE FROM `modules` WHERE `modules`.`id` = 1;
+```
