@@ -17,5 +17,5 @@ ALTER TABLE `users` ADD `bio` varchar(800) COLLATE 'utf8_general_ci' NULL AFTER 
 
 #### 0.9.17 or older
 ```sql
-DELETE FROM `modules` WHERE `modules`.`id` = 1;
+DELETE FROM `modules` WHERE `id` = 1;
 ```
