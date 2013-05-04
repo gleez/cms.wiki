@@ -42,8 +42,10 @@ Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
   * Set `/application/media` and its sub-folders to 777
   * Set `/application/config` and its sub-folders to 777
   * Set `/media` and its sub-folders to 777
-5. Go to `http://example.com/` and follow the steps
-6. When finished, change the admin password.
+  * For example you can execute immediately after Gleez installation this commands:
+  `cd path_to_the_your_installed_gleez && find application -type d -exec chmod a=rwx {} \; && chmod a=rwx media` 
+5. Go to `http://your_site_name/` and follow the Gleez Installer steps
+6. When finished, change the admin password
 
 
 ### Git Clone Installation
