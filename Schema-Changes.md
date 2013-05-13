@@ -19,3 +19,9 @@ ALTER TABLE `users` ADD `bio` varchar(800) COLLATE 'utf8_general_ci' NULL AFTER 
 ```sql
 DELETE FROM `modules` WHERE `name` = 'gleez';
 ```
+
+#### 0.9.18 or older
+```sql
+ALTER TABLE `posts` ADD `image` VARCHAR( 255 ) NULL;
+ALTER TABLE `posts_versions` ADD `image` VARCHAR( 255 ) NULL;
+```
