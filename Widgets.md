@@ -13,7 +13,7 @@ $widget = ORM::factory('widget');
 // name must be unique
 $widget->name = 'post/recent';
 $widget->title = 'Recent Posts';
-$widget->module = 'post';
+$widget->module = 'gleez';
 $widget->save();
 ```
 
@@ -23,7 +23,7 @@ $widget->save();
 
 ...
 
-Widgets::install(array('name' => 'post/recent', 'title' => 'Recent Posts'), 'post');
+Widgets::install(array('name' => 'post/recent', 'title' => 'Recent Posts'), 'gleez');
 ```
 
 #### Create a class extends widget class
@@ -78,6 +78,7 @@ class Widget_Post extends Widget {
 		$posts = ORM::factory('post')
 				->where('status', '=', 'publish')
 				->order_by('created', 'DESC')
+				->limit(15)
 				->find_all();
 
 		return View::factory('post/widget/list')
@@ -138,7 +139,7 @@ class Installer {
 	public static function install()
 	{
             // Install the widget into database during module install
-            Widgets::install(array('name' => 'post/recent', 'title' => 'Recent Posts'), 'post');
+            Widgets::install(array('name' => 'post/recent', 'title' => 'Recent Posts'), 'gleez');
 
             // Create Menu item
             self::_install_menu();
