@@ -58,18 +58,7 @@ git submodule update
 ```
 Follow from step 2 of the above instructions
 
-
-### Setting up your site
-
- 1. Log into Admin and go to **Admin -> Settings**
- 2. Change the settings as appropriate.
- 3. Download modules from the Module Downloads, unzip and upload them to
-    the `/modules/` directory.
- 4. Go to **Admin -> Modules** and install the modules.
- 5. Edit settings for each widget listed in the sidebar under widgets.
- 6. Click the site title to view your changes.
-
-#### Putting Gleez in a subfolder
+### Putting Gleez in a subfolder
 
 If Gleez is not in the root of the server we need to change some files.  Lets say we are putting gleez in a subfolder called "subfolder"
 
@@ -95,9 +84,18 @@ Please use full aboslute url in base_url when running in subfolder is mandatory.
 
 ### Friendly URLs
 
-If you want to use friendly urls and Apache HTTP Server, rename `dot.htaccess` to `.htaccess`, and
+If you want to use friendly urls and Apache HTTP Server, use `.htaccess` file, and
 edit it according to the instructions within the htaccess file if any.
 
+### Setting up your site
+
+ 1. Log into Admin and go to **Admin -> Settings**
+ 2. Change the settings as appropriate.
+ 3. Download modules from the Module Downloads, unzip and upload them to
+    the `/modules/` directory.
+ 4. Go to **Admin -> Modules** and install the modules.
+ 5. Edit settings for each widget listed in the sidebar under widgets.
+ 6. Click the site title to view your changes.
 
 ### Troubleshooting
 
@@ -105,3 +103,29 @@ If you're having trouble installing Gleez, please post your questions with as
 much detail as possible in the issues Thanks.
 
 Make sure the `application/cache` and `application/logs` directories are writable by the web server.
+
+### Tips and Tricks
+
+#### Cookie salt
+
+For setting the cookie salt Gleez by default uses file `config/cookie.php`. Also, you can override it at any time in `bootstrap.php`:
+
+```php
+<?php
+
+/**
+ * Enable modules. Modules are referenced by a relative or absolute path.
+ */
+Kohana::modules(array(
+	 'user'       => MODPATH.'user',      // User and group Administration
+	 'database'   => MODPATH.'database',  // Database access
+	 'image'      => MODPATH.'image',     // Image manipulation
+	 'captcha'    => MODPATH.'captcha',   // Captcha implementation
+	 'userguide'  => MODPATH.'userguide', // User guide and API documentation
+));
+
+/**
+ * Define a salt for the `Cookie` class.
+ */
+Cookie::$salt = [really-long-cookie-salt-here]
+```
