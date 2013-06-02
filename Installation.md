@@ -47,7 +47,9 @@ Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
   * Set `/application/config` and its sub-folders to 777
   * Set `/media` and its sub-folders to 777
   * For example you can execute immediately after Gleez installation this commands:
-  `cd path_to_the_your_installed_gleez && find application -type d -exec chmod a=rwx {} \; && chmod a=rwx media` 
+     * `cd path_to_the_your_installed_gleez_dir\application`
+     * `find -type d -exec chmod -R a=rwx {} \;`
+     * `cd .. && chmod a=rwx media`
 5. Go to `http://your_site_name/` and follow the Gleez Installer steps
 6. When finished, change the admin password
 
@@ -116,20 +118,23 @@ For setting the cookie salt Gleez by default uses file `config/cookie.php`. Also
 
 ```php
 <?php
+...
 
 /**
  * Enable modules. Modules are referenced by a relative or absolute path.
  */
 Kohana::modules(array(
-	 'user'       => MODPATH.'user',      // User and group Administration
-	 'database'   => MODPATH.'database',  // Database access
-	 'image'      => MODPATH.'image',     // Image manipulation
-	 'captcha'    => MODPATH.'captcha',   // Captcha implementation
-	 'userguide'  => MODPATH.'userguide', // User guide and API documentation
+    'user'       => MODPATH.'user',      // User and group Administration
+    'database'   => MODPATH.'database',  // Database access
+    'image'      => MODPATH.'image',     // Image manipulation
+    'captcha'    => MODPATH.'captcha',   // Captcha implementation
+    'userguide'  => MODPATH.'userguide', // User guide and API documentation
 ));
 
 /**
  * Define a salt for the `Cookie` class.
  */
 Cookie::$salt = [really-long-cookie-salt-here]
+
+...
 ```
