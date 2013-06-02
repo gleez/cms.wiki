@@ -24,15 +24,15 @@ Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
 * PHP 5.4 +
 * MySQL 5.5 +
 
-### Required components
+#### Required components
 * [Iconv Extension](http://php.net/iconv)
 * [Character Type (CTYPE) Extension](http://php.net/ctype)
 
 #### High Performance:
-* APC cache (http://pecl.php.net/package/APC)
-* Memcached (http://memcached.org/)
-* Varnish (https://www.varnish-cache.org/)
-* Pagespeed (https://developers.google.com/speed/docs/mod_pagespeed/download)
+* [APC cache](http://pecl.php.net/package/APC)
+* [Memcached](http://memcached.org/)
+* [Varnish](https://www.varnish-cache.org/)
+* [Pagespeed](https://developers.google.com/speed/docs/mod_pagespeed/download)
 
 ### First-time Installation
 
