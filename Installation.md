@@ -59,8 +59,7 @@ Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
 ```sh
 git clone https://github.com/gleez/cms.git gleezcms
 cd gleezcms
-git submodule init
-git submodule update
+git submodule update --init --recursive
 ```
 Follow from step 2 of the above instructions
 
