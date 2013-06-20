@@ -37,8 +37,8 @@ Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
 ### First-time Installation
 
 1. Download the [latest version](https://github.com/gleez/cms/archive/master.zip) of Gleez CMS.
-2. Create a database called `gleezcms` in [phpMyAdmin](http://www.phpmyadmin.net/), [Adminer](http://www.adminer.org/) or equivalent.
-3. Upload the contents of the `gleezcms` folder to your server.
+2. Upload the contents of the `gleezcms` folder to your server.
+3. Create a database called `gleezcms` in [phpMyAdmin](http://www.phpmyadmin.net/), [Adminer](http://www.adminer.org/) or equivalent.
 4. <u>If your operating system is based on access rights, such as Linux or UNIX</u>
   * Files should have permissions set to 644 and folders should be set to 755, except...
   * Set `/application/cache` and its sub-folders to 777
@@ -61,7 +61,7 @@ git clone https://github.com/gleez/cms.git gleezcms
 cd gleezcms
 git submodule update --init --recursive
 ```
-Follow from step 2 of the above instructions
+Follow from step 3 of the above instructions
 
 ### Putting Gleez in a subfolder
 
