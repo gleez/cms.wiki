@@ -8,6 +8,7 @@ Thanks to the efforts of these people Gleez CMS continues to develop:
 - [Emanuele Calvagno](https://github.com/Calemsw) &mdash; Italian i18n
 - [Felix Landicho](https://github.com/felixlandicho) &mdash; Code
 - [Sorin Iclanzan ](https://github.com/iclanzan) &mdash; Romanian i18n
+- Sergei Moroz &mdash; Estonian i18n
 
 Now that you're here, why not start contributing as well? :)
 
