@@ -4,7 +4,8 @@
 
 ```sql
 ALTER TABLE `modules` CHANGE `version` `version` DECIMAL(10, 2) NOT NULL DEFAULT '0.00';
-ALTER TABLE `sessions` CHANGE `contents` `contents` LONGTEXT CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL;
+ALTER TABLE `sessions` CHANGE `contents`
+   `contents` LONGTEXT CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL;
 ALTER TABLE `users` ADD `homepage` VARCHAR(255) NULL AFTER `dob`;
 ALTER TABLE `widgets` ADD `icon` varchar(255) DEFAULT 'icon-none';
 ```
@@ -27,13 +28,6 @@ ALTER TABLE `posts_versions` ADD `image` VARCHAR( 255 ) DEFAULT NULL AFTER `layo
 ```
 
 #### 0.9.19 or older
-```sql
-INSERT INTO `widgets` (`name`, `title`, `module`, `theme`, `status`, `region`, `weight`, `cache`, `visibility`, `pages`, `roles`, `show_title`, `body`, `format`, `icon`)
-VALUES
-('blog/announce', 'Announce of Recent Blogs', 'gleez', NULL, 0, '-1', 0, 0, 0, NULL, NULL, 1, NULL, 1, 'icon-none');
-```
-
-#### 0.9.21 or older
 ```sql
 INSERT INTO `widgets` (`name`, `title`, `module`, `theme`, `status`, `region`, `weight`, `cache`, `visibility`, `pages`, `roles`, `show_title`, `body`, `format`, `icon`)
 VALUES
