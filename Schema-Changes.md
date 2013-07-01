@@ -39,3 +39,9 @@ INSERT INTO `widgets` (`name`, `title`, `module`, `theme`, `status`, `region`, `
 VALUES
 ('blog/announce', 'Announce of Recent Blogs', 'gleez', NULL, 0, '-1', 0, 0, 0, NULL, NULL, 1, NULL, 1, 'icon-none');
 ```
+
+#### 0.9.25 or older
+```sql
+ALTER TABLE `users` CHANGE `timezone` `timezone` varchar(32) DEFAULT 'UTC';
+ALTER TABLE `users` CHANGE `language` `language` varchar(12) DEFAULT 'en_US';
+```
