@@ -2,7 +2,6 @@
 # Set environment variables (Optional)
 #
 # Common environment type:
-#
 # ------------------------
 # SetEnv GLEEZ_ENV production
 # SetEnv GLEEZ_ENV staging
