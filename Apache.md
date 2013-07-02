@@ -1,10 +1,13 @@
 ```
-
 # Set environment variables (Optional)
-# SetEnv KOHANA_ENV development
-# SetEnv KOHANA_ENV production
-# SetEnv KOHANA_BASE /
-# SetEnv BASE_URL http://www.example.com
+#
+# Common environment type:
+#
+# ------------------------
+# SetEnv GLEEZ_ENV production
+# SetEnv GLEEZ_ENV staging
+# SetEnv GLEEZ_ENV testing
+# SetEnv GLEEZ_ENV development
 
 # Use UTF-8 encoding for anything served text/plain or text/html
 AddDefaultCharset utf-8
