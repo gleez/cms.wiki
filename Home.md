@@ -46,10 +46,8 @@ We create the documentation together with the community and other Gleez users/de
 #### A
 * [Apache Config](wiki/Apache) &mdash; Apache Config Example
 
-#### D
-* [Developers](wiki/Developers) &mdash; Developers TODO
-
 #### C
+* [Contributing](wiki/Contributing) &mdash; Guidelines for Gleez contributing
 * [Contributors](wiki/Contributors) &mdash; Gleez Contributors
 
 #### I
