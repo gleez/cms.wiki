@@ -181,7 +181,6 @@ Kohana::modules(array(
     'database'   => MODPATH.'database',  // Database access
     'image'      => MODPATH.'image',     // Image manipulation
     'captcha'    => MODPATH.'captcha',   // Captcha implementation
-    'userguide'  => MODPATH.'userguide', // User guide and API documentation
 ));
 
 /**
