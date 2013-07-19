@@ -69,7 +69,7 @@ git submodule update --init --recursive
 ```
 Follow from step 3 of the above instructions
 
-### ArchLinux Installation
+#### ArchLinux Installation
 
 You can install Gleez in ArchLinux using [Yaourt](https://wiki.archlinux.org/index.php/Yaourt):
 
