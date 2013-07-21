@@ -1,4 +1,4 @@
-Here are collected some parting words for developers
+Here are collected some guidelines and parting words for developers
 
 ## Semantic Actions
 
