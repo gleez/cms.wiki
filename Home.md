@@ -29,7 +29,7 @@ Opportunities you gain with Gleez CMS expands literally every day!
 * Shotcodes
 * oAuth2 login via Google/Facebook/Windows
 * Resize images on fly with caching
-* Other Details like SEO, Media, etc.
+* Other Details like SEO, Media, Gravatar, etc.
 
 ### Site
 
