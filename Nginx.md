@@ -1,64 +1,96 @@
-```
+```nginx
 server {
-	listen 80;
-	server_name example.com www.example.com;
+  listen 80;
 
-	root  /srv/http/example.com/public_html;
-	index index.php;
+  # For example URL: www.gleez.local
+  server_name  example.com www.example.com;
 
-	access_log  /srv/http/example.com/logs/example.access.log;
-	error_log   /srv/http/example.com/logs/example.error.log;
+  # Site public root
+  root         /srv/http/example.com/public_html;
+  index        index.php;
 
-	client_max_body_size 4M;
-	client_body_buffer_size 128k;
-	#expires 24h;
+  # Set the path to the logs do buffering for access log
+  access_log   /srv/http/example.com/logs/example.access.log main buffer=50k;
+  error_log    /srv/http/example.com/logs/example.error.log;
 
-	# ROUTING TO GLEEZ IF REQUIRED
-	location / {
-		index index.php;
-		try_files $uri $uri/ @gleez;
-	}
+  # Better website experience for IE users
+  add_header X-UA-Compatible "IE=Edge,chrome=1";
 
-	# BLOCKS ACCESS TO . FILES (.svn, .htaccess, ...)
-	location ~ /\. {
-		deny  all;
-	}
+  # Disable logging for robots.txt
+  location = /robots.txt  {
+    access_log off;
+    log_subrequest off;
+    log_not_found off;
+  }
 
-	# Blocks Direct Access To these directories
-	location ~ /(application|modules|themes|system)/ {
-		deny all;
-	}
+  # Disable logging for favicon.ico
+  location = /favicon.ico {
+    access_log off;
+    log_subrequest off;
+    log_not_found off;
+  }
 
-	# www. redirect
-	if ($host ~* ^(www\.)(.+)) {
-		set $rawdomain $2;
-		rewrite ^/(.*)$  http://$rawdomain/$1 permanent;
-	}
+  # Disable logging for sitemap.xml
+  location = /sitemap.xml {
+    access_log off;
+    log_subrequest off;
+    log_not_found off;
+  }
 
-	# CACHE CONTROL FOR STATIC FILES
-	location ~* ^.+\.(jpg|jpeg|gif|png|ico|css|js|swf|tiff|svg|pdf)$ {
-		expires 30d;
-		access_log      off;
-		#try_files $uri =404;
-		try_files $uri $uri/ @gleez;
-	}
+  # Blocking access to all the hidden files, (.htaccess, .git, .svn etc.)
+  location ~ /\. {
+    deny  all;
+  }
 
-	# Pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
-	location ~ \.php$ {
-		fastcgi_index index.php;
-		#fastcgi_param  KOHANA_ENV production;
-		#fastcgi_param  KOHANA_ENV development;
+  # Blocks Direct Access To these directories
+  location ~ /(application|modules|themes|system)/ {
+    deny all;
+  }
 
-		#fastcgi_pass    unix:/run/php5-fpm.sock;
-		fastcgi_pass   127.0.0.1:9000;
-		include       fastcgi.conf;           
-	}
+  client_max_body_size 4M;
+  client_body_buffer_size 128k;
+  #expires 24h;
 
-	# HANDLES THE REWRITTEN URLS TO GLEEZ CONTROLLER
-	location @gleez
-	{
-		rewrite / /index.php;
-	}
+  # ROUTING TO GLEEZ IF REQUIRED
+  location / {
+      index index.php;
+      try_files $uri $uri/ @gleez;
+  }
+
+
+  # www. redirect
+  if ($host ~* ^(www\.)(.+)) {
+      set $rawdomain $2;
+      rewrite ^/(.*)$  http://$rawdomain/$1 permanent;
+  }
+
+  # CACHE CONTROL FOR STATIC FILES
+  location ~* ^.+\.(jpg|jpeg|gif|png|ico|css|js|swf|tiff|svg|pdf)$ {
+      expires 30d;
+      access_log      off;
+      #try_files $uri =404;
+      try_files $uri $uri/ @gleez;
+  }
+
+  # Pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
+  location ~ \.php$ {
+
+      #fastcgi_pass    unix:/run/php5-fpm.sock;
+      fastcgi_pass     127.0.0.1:9000;
+
+      fastcgi_index index.php;
+
+      #fastcgi_param  KOHANA_ENV production;
+      #fastcgi_param  KOHANA_ENV development;
+
+      include          fastcgi.conf;
+  }
+
+  # HANDLES THE REWRITTEN URLS TO GLEEZ CONTROLLER
+  location @gleez {
+      rewrite / /index.php;
+  }
+
 }
 
 ```
