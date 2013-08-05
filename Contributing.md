@@ -41,5 +41,5 @@ git commit -m "Fixed issue #2565: short issue description"
 git commit -m "Updated feature: short feature description"
 git commit -m "Updated translation: short description"
 git commit -m "New translation: short description"
-git commit -m "New feature: short_feature_description"
+git commit -m "New feature: short feature description"
 ```
