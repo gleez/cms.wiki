@@ -6,12 +6,13 @@
 Below is a simple example of a Gleez Slider Installer that provides the installation, uninstallation, activation and deactivation of the Gleez Slider Module. Contents of the class is limited only by your imagination. Necessarily only one thing - the exact name of methods. For more information go to Gleez Module API.
 
 ```php
-<?php defined('SYSPATH') OR die('No direct access allowed.');
+<?php defined('SYSPATH') OR die('No direct script access allowed.');
 /**
  * Slider Installer
  *
- * @package    Slider\Installer
- * @author     Sergey Yakovlev - Gleez
+ * @package    Gleez\Slider\Installer
+ * @author     Gleez Team
+ * @version    1.2.0
  * @copyright  (c) 2011-2013 Gleez Technologies
  * @license    http://gleezcms.org/license Gleez CMS License
  */
@@ -26,23 +27,22 @@ class Slider_Installer extends Slider {
 	 * @uses    Message::critical
 	 * @uses    Cache::instance
 	 * @uses    Widgets::install
-	 *
-	 * @see     Module::install
 	 */
 	public static function install()
 	{
+		$table = Database::instance()->table_prefix() .'sliders';
 		try
 		{
 			// Create the tables
 			DB::query(NULL,
-				"CREATE TABLE `slider` (
-					`id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-					`title` varchar(60) NOT NULL,
-					`subtitle` varchar(255) DEFAULT NULL,
-					`src` varchar(255) DEFAULT NULL,
-					`status` tinyint(1) UNSIGNED DEFAULT 0,
-					PRIMARY KEY (`id`),
-					UNIQUE KEY `src` (`src`)
+				"CREATE TABLE {$table} (
+					id int(10) unsigned NOT NULL AUTO_INCREMENT,
+					title varchar(60) NOT NULL,
+					subtitle varchar(255) DEFAULT NULL,
+					image varchar(255) DEFAULT NULL,
+					status varchar(20) NOT NULL DEFAULT 'draft',
+					PRIMARY KEY (id),
+					UNIQUE KEY src (src)
 				) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;"
 			)
 			->execute();
@@ -83,8 +83,6 @@ class Slider_Installer extends Slider {
 	 * @uses  Message::critical
 	 * @uses  Cache::instance
 	 * @uses  Cache::delete_all
-	 *
-	 * @see   Module::uninstall
 	 */
 	public static function uninstall()
 	{
@@ -108,12 +106,12 @@ class Slider_Installer extends Slider {
 	/**
 	 * Activate module
 	 *
+	 * @throws  Database_Exception
+	 *
 	 * @uses    DB::update
 	 * @uses    DB::query
 	 * @uses    Cache::instance
 	 * @uses    Message::critical
-	 * @see     Module::activate
-	 * @throws  Kohana_Exception
 	 */
 	public static function activate()
 	{
@@ -140,7 +138,6 @@ class Slider_Installer extends Slider {
 	 * @uses    DB::query
 	 * @uses    Cache::instance
 	 * @uses    Message::critical
-	 * @see     Module::deactivate
 	 */
 	public static function deactivate()
 	{
