@@ -31,9 +31,9 @@ Opportunities you gain with Gleez CMS expands literally every day!
 * Resize images on fly with caching
 * Other Details like SEO, Media, Gravatar, etc.
 
-### Site
+### Support
 
-Gleez has an official website: [http://gleezcms.org](http://gleezcms.org) and Facebook page: [https://www.facebook.com/gleezcms](https://www.facebook.com/gleezcms)
+Gleez has an official website: [http://gleezcms.org](http://gleezcms.org) and Facebook page: [https://www.facebook.com/gleezcms](https://www.facebook.com/gleezcms). Chat with fellow Gleez users at [#gleez on Freenode](http://webchat.freenode.net/?channels=gleez)
 
 
 ## Documentation
