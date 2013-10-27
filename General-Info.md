@@ -51,7 +51,7 @@ We create the documentation together with the community and other Gleez users/de
 * [Contributors](wiki/Contributors) &mdash; Gleez Contributors
 
 ### D
-* [Developing](wiki/Developing) &mdash; Some guidelines and parting words for developers
+* [Development](wiki/Development) &mdash; Some guidelines and parting words for developers
 
 #### I
 * [Installation](wiki/Installation) &mdash; About installation
