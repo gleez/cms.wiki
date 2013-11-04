@@ -80,8 +80,8 @@ server {
 
       fastcgi_index index.php;
 
-      #fastcgi_param  KOHANA_ENV production;
-      #fastcgi_param  KOHANA_ENV development;
+      #fastcgi_param  GLEEZ_ENV production;
+      #fastcgi_param  GLEEZ_ENV development;
 
       include          fastcgi.conf;
   }
