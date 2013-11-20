@@ -126,6 +126,7 @@ There are a few things you'll want to do with your application before moving int
 **Note:** The default bootstrap will set `Kohana::$environment = $_ENV['GLEEZ_ENV']` if set. Docs on how to supply this variable are available in your web server's documentation (e.g. [Apache](http://httpd.apache.org/docs/1.3/mod/mod_env.html#setenv), [Lighttpd](http://redmine.lighttpd.net/wiki/1/Docs:ModSetEnv#Options), [Nginx](http://wiki.nginx.org/NginxHttpFcgiModule#fastcgi_param)). This is considered better practice than many alternative methods to set Kohana::$enviroment.
 
 ```php
+<?php
 /**
  * Set the environment string by the domain (defaults to Kohana::DEVELOPMENT).
  *
