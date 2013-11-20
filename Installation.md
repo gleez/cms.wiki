@@ -128,8 +128,20 @@ There are a few things you'll want to do with your application before moving int
 ```php
 /**
  * Set the environment string by the domain (defaults to Kohana::DEVELOPMENT).
+ *
+ * @link https://github.com/gleez/cms/wiki/Apache
+ * @link https://github.com/gleez/cms/wiki/Nginx
  */
-Kohana::$environment = ($_SERVER['SERVER_NAME'] !== 'localhost') ? Kohana::PRODUCTION : Kohana::DEVELOPMENT;
+if (isset($_SERVER['GLEEZ_ENV']))
+{
+	// Get environment variable from $_SERVER, .htaccess, apache.conf, nginx.conf, etc.
+	Kohana::$environment = constant('Kohana::'.strtoupper($_SERVER['GLEEZ_ENV']));
+}
+else if (get_cfg_var('GLEEZ_ENV'))
+{
+	// Get environment variable from php.ini or from ini_get('user_ini.filename')
+	Kohana::$environment = constant('Kohana::'.strtoupper(get_cfg_var('GLEEZ_ENV')));
+}
 
 /**
  * Initialise Kohana based on environment
