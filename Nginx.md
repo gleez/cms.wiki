@@ -74,14 +74,16 @@ server {
 
   # Pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
   location ~ \.php$ {
+      internal;
 
-      #fastcgi_pass    unix:/run/php5-fpm.sock;
+      # 127.0.0.1:9000 | unix:/run/php5-fpm.sock;
       fastcgi_pass     127.0.0.1:9000;
 
       fastcgi_index index.php;
+      fastcgi_param  SCRIPT_FILENAME   $document_root$fastcgi_script_name;
 
+      # production | development | staging | testing
       #fastcgi_param  GLEEZ_ENV production;
-      #fastcgi_param  GLEEZ_ENV development;
 
       include          fastcgi.conf;
   }
