@@ -43,9 +43,10 @@ server {
   }
 
   # Blocks Direct Access To these directories
-  location ~ /(application|modules|themes|system)/ {
-    deny all;
-  }
+  location ^~ /application/ { return 403; }
+  location ^~ /modules/ { return 403; }
+  location ^~ /themes/ { return 403; }
+  location ^~ /system/ { return 403; }
 
   client_max_body_size 4M;
   client_body_buffer_size 128k;
@@ -79,9 +80,9 @@ server {
       # 127.0.0.1:9000 | unix:/run/php5-fpm.sock;
       fastcgi_pass     127.0.0.1:9000;
 
-      fastcgi_index index.php;
-      fastcgi_param  SCRIPT_FILENAME   $document_root$fastcgi_script_name;
-
+      fastcgi_index  index.php;
+      fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;
+      fastcgi_param  QUERY_STRING     $query_string;
       # production | development | staging | testing
       #fastcgi_param  GLEEZ_ENV production;
 
