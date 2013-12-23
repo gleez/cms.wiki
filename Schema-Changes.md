@@ -39,3 +39,26 @@ VALUES
 ALTER TABLE `users` CHANGE `timezone` `timezone` varchar(32) DEFAULT 'UTC';
 ALTER TABLE `users` CHANGE `language` `language` varchar(12) DEFAULT 'en_US';
 ```
+
+#### 0.10.7 or older
+```sql
+DROP TABLE `gl_buddies`;
+RENAME TABLE `gl_buddy_requests` TO `gl_buddies`;
+
+CREATE TABLE IF NOT EXISTS `gl_messages` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `sender` bigint(20) unsigned NOT NULL DEFAULT '0',
+  `recipient` bigint(20) unsigned NOT NULL DEFAULT '0',
+  `subject` varchar(128) NOT NULL,
+  `body` longtext NOT NULL,
+  `status` varchar(20) NOT NULL DEFAULT 'unread',
+  `format` tinyint(4) NOT NULL DEFAULT '1',
+  `created` int(11) NOT NULL DEFAULT '0',
+  `sent` int(11) NOT NULL DEFAULT '0',
+  `lang` varchar(12) NOT NULL DEFAULT 'en',
+  PRIMARY KEY (`id`),
+  KEY `message_id` (`id`),
+  KEY `message_status_date` (`status`,`created`,`id`),
+  KEY `message_author` (`sender`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
+```
