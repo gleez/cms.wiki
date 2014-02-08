@@ -43,3 +43,17 @@ git commit -m "Updated translation: short description"
 git commit -m "New translation: short description"
 git commit -m "New feature: short feature description"
 ```
+
+Use one line only short meaningful description for logs not more than 72 chars. And if that makes sense, describe what changed and explain why it changed. Use for this purpose description field.
+
+Example:
+```sh
+$git commit
+```
+```
+Fixed issue #2565: short issue description
+
+Long issue description
+```
+
+Follow the Subject with a blank line. 
