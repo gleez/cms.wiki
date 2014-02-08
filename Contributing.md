@@ -53,7 +53,7 @@ $git commit
 ```
 Fixed issue #2565: short issue description
 
-Long issue description
+Long issue description. Describe what changed and explain why it changed
 ```
 
 Follow the Subject with a blank line. 
