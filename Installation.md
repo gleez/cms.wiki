@@ -5,10 +5,9 @@ the most up-to-date version of these instructions.
 
 ### Requirements
 
-Gleez CMS has been tested using PHP 5.3.x and MySQL 5.x.
+Gleez CMS has been tested using PHP 5.3.7 and MySQL 5.x.
 
 #### Tested PHP versions:
-* 5.2.10 or higher ( _soon we will not support this version_ )
 * 5.3.7  or higher
 * 5.4.3  or higher
 * 5.5.0  or higher
