@@ -64,8 +64,6 @@ CREATE TABLE IF NOT EXISTS `gl_messages` (
 ```
 #### 0.10.9 or older
 ```sql
-ALTER TABLE `gl_modules` ADD `title` VARCHAR(255) NULL AFTER `name` ;
 ALTER TABLE `gl_modules` CHANGE `version` `version` VARCHAR(20) NOT NULL DEFAULT '1.0';
-ALTER TABLE `gl_modules` ADD `type` ENUM('module', 'theme') NOT NULL DEFAULT 'module' AFTER `title`;
-ALTER TABLE `gl_modules` ADD `visible` BOOLEAN NOT NULL DEFAULT '1';
+ALTER TABLE `gl_modules` ADD `type` ENUM('module', 'theme') NOT NULL DEFAULT 'module' AFTER `name`;
 ```
