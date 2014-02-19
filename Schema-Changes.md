@@ -45,7 +45,7 @@ ALTER TABLE `users` CHANGE `language` `language` varchar(12) DEFAULT 'en_US';
 DROP TABLE `gl_buddies`;
 RENAME TABLE `gl_buddy_requests` TO `gl_buddies`;
 
-CREATE TABLE IF NOT EXISTS `gl_messages` (
+CREATE TABLE IF NOT EXISTS `gl_messages2` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `sender` bigint(20) unsigned NOT NULL DEFAULT '0',
   `recipient` bigint(20) unsigned NOT NULL DEFAULT '0',
@@ -59,7 +59,8 @@ CREATE TABLE IF NOT EXISTS `gl_messages` (
   PRIMARY KEY (`id`),
   KEY `message_id` (`id`),
   KEY `message_status_date` (`status`,`created`,`id`),
-  KEY `message_author` (`sender`)
+  KEY `message_author` (`sender`),
+  CONSTRAINT `gl_messages_ibfk_1` FOREIGN KEY (`sender`) REFERENCES `gl_users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 AUTO_INCREMENT=1 ;
 ```
 #### 0.10.9 or older
