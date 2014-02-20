@@ -45,7 +45,7 @@ ALTER TABLE `users` CHANGE `language` `language` varchar(12) DEFAULT 'en_US';
 DROP TABLE `gl_buddies`;
 RENAME TABLE `gl_buddy_requests` TO `gl_buddies`;
 
-CREATE TABLE IF NOT EXISTS `gl_messages2` (
+CREATE TABLE IF NOT EXISTS `gl_messages` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `sender` bigint(20) unsigned NOT NULL DEFAULT '0',
   `recipient` bigint(20) unsigned NOT NULL DEFAULT '0',
