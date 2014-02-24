@@ -10,8 +10,8 @@ server {
   index        index.php;
 
   # Set the path to the logs do buffering for access log
-  access_log   /var/log/nginx/gleez-access.log main buffer=50k;
-  error_log    /var/log/nginx/gleez-error.log;
+  access_log   /var/log/nginx/example.com-access.log main buffer=50k;
+  error_log    /var/log/nginx/example.com-error.log;
 
   # Better website experience for IE users
   add_header X-UA-Compatible "IE=Edge,chrome=1";
