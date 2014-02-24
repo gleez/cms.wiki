@@ -2,7 +2,7 @@
 server {
   listen 80;
 
-  # For example URL: www.gleez.local
+  # URL
   server_name  example.com www.example.com;
 
   # Site public root
@@ -10,8 +10,8 @@ server {
   index        index.php;
 
   # Set the path to the logs do buffering for access log
-  access_log   /srv/http/example.com/logs/example.access.log main buffer=50k;
-  error_log    /srv/http/example.com/logs/example.error.log;
+  access_log   /var/log/nginx/gleez-access.log main buffer=50k;
+  error_log    /var/log/nginx/gleez-error.log;
 
   # Better website experience for IE users
   add_header X-UA-Compatible "IE=Edge,chrome=1";
@@ -39,7 +39,7 @@ server {
 
   # Blocking access to all the hidden files, (.htaccess, .git, .svn etc.)
   location ~ /\. {
-    deny  all;
+    return 403;
   }
 
   # Blocks Direct Access To these directories
@@ -58,18 +58,16 @@ server {
       try_files $uri $uri/ @gleez;
   }
 
-
   # www. redirect
   if ($host ~* ^(www\.)(.+)) {
       set $rawdomain $2;
       rewrite ^/(.*)$  http://$rawdomain/$1 permanent;
   }
 
-  # CACHE CONTROL FOR STATIC FILES
+  # Cache control for static files
   location ~* ^.+\.(jpg|jpeg|gif|png|ico|css|js|swf|tiff|svg|pdf)$ {
       expires 30d;
       access_log      off;
-      #try_files $uri =404;
       try_files $uri $uri/ @gleez;
   }
 
@@ -77,19 +75,20 @@ server {
   location ~ \.php$ {
       internal;
 
-      # 127.0.0.1:9000 | unix:/run/php5-fpm.sock;
+      # 127.0.0.1:9000 | unix:/run/php-fpm/php-fpm.sock;
       fastcgi_pass     127.0.0.1:9000;
 
       fastcgi_index  index.php;
+      fastcgi_param  DOCUMENT_ROOT    $document_root;
       fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;
       fastcgi_param  QUERY_STRING     $query_string;
       # production | development | staging | testing
-      #fastcgi_param  GLEEZ_ENV production;
+      fastcgi_param  GLEEZ_ENV development;
 
       include          fastcgi.conf;
   }
 
-  # HANDLES THE REWRITTEN URLS TO GLEEZ CONTROLLER
+  # Handles the rewritten URLs to Gleez Controller
   location @gleez {
       rewrite / /index.php;
   }
