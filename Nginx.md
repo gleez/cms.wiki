@@ -16,25 +16,34 @@ server {
   # Better website experience for IE users
   add_header X-UA-Compatible "IE=Edge,chrome=1";
 
+  # Deny showing resource into iframe
+  add_header X-Frame-Options DENY;
+
+  # Disable autodetect Conntent-Type for IE users
+  add_header X-Content-Type-Options nosniff;
+
+  # Activates the built-XSS-defense for IE users
+  add_header X-XSS-Protection "1; mode=block;";
+
   # Disable logging for robots.txt
   location = /robots.txt  {
-    access_log off;
+    access_log     off;
     log_subrequest off;
-    log_not_found off;
+    log_not_found  off;
   }
 
   # Disable logging for favicon.ico
   location = /favicon.ico {
-    access_log off;
+    access_log     off;
     log_subrequest off;
-    log_not_found off;
+    log_not_found  off;
   }
 
   # Disable logging for sitemap.xml
   location = /sitemap.xml {
-    access_log off;
+    access_log     off;
     log_subrequest off;
-    log_not_found off;
+    log_not_found  off;
   }
 
   # Blocking access to all the hidden files, (.htaccess, .git, .svn etc.)
@@ -45,8 +54,8 @@ server {
   # Blocks Direct Access To these directories
   location ^~ /application/ { return 403; }
   location ^~ /modules/ { return 403; }
-  location ^~ /themes/ { return 403; }
-  location ^~ /system/ { return 403; }
+  location ^~ /themes/  { return 403; }
+  location ^~ /system/  { return 403; }
 
   client_max_body_size 4M;
   client_body_buffer_size 128k;
@@ -54,8 +63,13 @@ server {
 
   # ROUTING TO GLEEZ IF REQUIRED
   location / {
-      index index.php;
-      try_files $uri $uri/ @gleez;
+    # Complicate life for script kiddies
+    if ( $http_user_agent ~* (nmap|nikto|wikto|sf|sqlmap|bsqlbf|w3af|acunetix|havij|appscan) ) {
+          return 403;
+    }
+
+    index index.php;
+    try_files $uri $uri/ @gleez;
   }
 
   # www. redirect
