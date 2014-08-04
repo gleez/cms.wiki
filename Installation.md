@@ -38,7 +38,7 @@ Gleez CMS has been tested using PHP 5.3.28 and MySQL 5.x.
 
 #### Installing using the zip
 
-1. Download the [latest version](https://github.com/gleez/cms/releases/download/1.0.1/GLEEZ-1.0.1.tar.gz) of Gleez CMS
+1. Download the [latest version 1.1.5](https://github.com/gleez/cms/releases/download/1.1.5/GLEEZ-1.1.5.tar.gz) of Gleez CMS
 2. Upload the contents of the `gleezcms` folder to your server
 3. Create a database called `gleezcms` in [phpMyAdmin](http://www.phpmyadmin.net/), [Adminer](http://www.adminer.org/) or equivalent
 4. If your operating system is based on access rights, such as Linux or UNIX
