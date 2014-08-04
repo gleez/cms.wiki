@@ -69,24 +69,6 @@ git submodule update --init --recursive
 ```
 Follow from step 3 of the above instructions
 
-#### ArchLinux Installation
-
-You can install Gleez in ArchLinux using [Yaourt](https://wiki.archlinux.org/index.php/Yaourt):
-
-```sh
-yaourt -S gleez
-```
-
-Follow from step 3 of the above instructions
-
-Also you can search Gleez & Gleez Modules for ArchLinux by following command:
-
-```sh
-yaourt gleez
-# OR
-yaourt -Ss gleez
-```
-
 #### Putting Gleez in a subfolder
 
 If Gleez is not in the root of the server we need to change some files.  Lets say we are putting gleez in a subfolder called "subfolder"
