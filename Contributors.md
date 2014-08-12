@@ -3,7 +3,7 @@ Thanks to the efforts of these people Gleez CMS continues to develop:
 ( *in order of occurrence in the project* )
 
 - [Sandeep Sangamreddi](https://github.com/sandeepone) &mdash; Code, Idea, Design, English interface
-- [Sergey Yakovlev](https://github.com/sergeyklay) &mdash; Code, Idea, Design, Russian i18n
+- [Serghei Iakovlev](https://github.com/sergeyklay) &mdash; Code, Idea, Design, Russian i18n
 - [dishuostec](https://github.com/dishuostec) &mdash; Code, Chinese i18n
 - [Emanuele Calvagno](https://github.com/Calemsw) &mdash; Italian i18n
 - [Felix Landicho](https://github.com/felixlandicho) &mdash; Code
