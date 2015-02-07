@@ -63,11 +63,14 @@ Gleez CMS has been tested using PHP 5.3.28 and MySQL 5.x.
 The [source code](https://github.com/gleez/cms) for Gleez is hosted with [GitHub](http://github.com). To install Gleez using the github source code first you need to install [git](http://git-scm.com/).  Visit [http://help.github.com](http://help.github.com) for details on how to install git on your platform.
 
 ```sh
-git clone https://github.com/gleez/cms.git gleezcms
+git clone --depth=14 https://github.com/gleez/cms.git gleezcms
 cd gleezcms
 git submodule update --init --recursive
 ```
-Follow from step 3 of the above instructions
+Follow from step 3 of the above instructions.
+
+_The `--depth=14` option just tells Git to pull down only the last 14 commits. This makes the download much smaller and faster._
+
 
 #### Putting Gleez in a subfolder
 
