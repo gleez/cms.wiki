@@ -48,9 +48,8 @@ Use one line only short meaningful description for logs not more than 72 chars. 
 
 Example:
 ```sh
-$git commit
-```
-```
+git commit
+
 Fixed issue #2565: short issue description
 
 Long issue description. Describe what changed and explain why it changed
