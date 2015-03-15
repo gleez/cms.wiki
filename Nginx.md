@@ -99,6 +99,7 @@ server {
       # production | development | staging | testing
       fastcgi_param  GLEEZ_ENV development;
 
+      # In some systems this file called fastcgi_params, not fastcgi.conf
       include          fastcgi.conf;
   }
 
