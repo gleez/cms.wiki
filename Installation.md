@@ -8,9 +8,9 @@ the most up-to-date version of these instructions.
 Gleez CMS has been tested using PHP 5.3.28 and MySQL 5.x.
 
 #### Tested PHP versions:
-* 5.3.9  or higher
 * 5.4.3  or higher
 * 5.5.0  or higher
+* 5.6.0  or higher
 
 #### Web servers:
 * Apache 2.2 or higher
