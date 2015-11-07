@@ -62,7 +62,7 @@ server {
     return 403;
   }
 
-  # Blocks Direct Access To these directories
+  # Blocks direct access to these directories
   location ^~ /application/ { return 403; }
   location ^~ /modules/ { return 403; }
   location ^~ /themes/  { return 403; }
@@ -71,7 +71,7 @@ server {
   client_max_body_size 4M;
   client_body_buffer_size 128k;
 
-  # Routing to gllez if required
+  # Routing to gleez if required
   location / {
     # Complicate life for script kiddies
     if ( $http_user_agent ~* (nmap|nikto|wikto|sf|sqlmap|bsqlbf|w3af|acunetix|havij|appscan) ) {
@@ -89,7 +89,7 @@ server {
       try_files $uri $uri/ @gleez;
   }
 
-  # Pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
+  # Pass the PHP scripts to FastCGI server
   location ~ \.php$ {
       internal;
 
@@ -106,7 +106,7 @@ server {
       include        fastcgi_params;
   }
 
-  # Handles the rewritten URLs to Gleez Controller
+  # Handles the rewritten URLs to Gleez  Front Controller
   location @gleez {
       rewrite / /index.php;
   }
