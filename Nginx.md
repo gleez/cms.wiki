@@ -1,17 +1,28 @@
 ```nginx
+upstream gleez {
+  server unix:/var/run/php5-fpm.sock;
+  # 127.0.0.1:9000
+  # unix:/run/php-fpm/php-fpm.sock;
+}
+
+server {
+  server_name www.example.com;
+  return 301 $scheme://example.com$request_uri;
+}
+
 server {
   listen 80;
 
   # URL
-  server_name  example.com www.example.com;
+  server_name  example.com;
 
   # Site public root
-  root         /srv/http/example.com/public_html;
-  index        index.php;
+  root  /srv/http/example.com/public_html;
+  index index.php;
 
   # Set the path to the logs do buffering for access log
-  access_log   /var/log/nginx/example.com-access.log main buffer=50k;
-  error_log    /var/log/nginx/example.com-error.log;
+  access_log   /var/log/nginx/gleez.local-access.log main buffer=50k;
+  error_log    /var/log/nginx/gleez.local-error.log;
 
   # Better website experience for IE users
   add_header X-UA-Compatible "IE=Edge,chrome=1";
@@ -59,9 +70,8 @@ server {
 
   client_max_body_size 4M;
   client_body_buffer_size 128k;
-  #expires 24h;
 
-  # ROUTING TO GLEEZ IF REQUIRED
+  # Routing to gllez if required
   location / {
     # Complicate life for script kiddies
     if ( $http_user_agent ~* (nmap|nikto|wikto|sf|sqlmap|bsqlbf|w3af|acunetix|havij|appscan) ) {
@@ -70,12 +80,6 @@ server {
 
     index index.php;
     try_files $uri $uri/ @gleez;
-  }
-
-  # www. redirect
-  if ($host ~* ^(www\.)(.+)) {
-      set $rawdomain $2;
-      rewrite ^/(.*)$  http://$rawdomain/$1 permanent;
   }
 
   # Cache control for static files
@@ -89,8 +93,7 @@ server {
   location ~ \.php$ {
       internal;
 
-      # 127.0.0.1:9000 | unix:/run/php-fpm/php-fpm.sock;
-      fastcgi_pass     127.0.0.1:9000;
+      fastcgi_pass   gleez;
 
       fastcgi_index  index.php;
       fastcgi_param  DOCUMENT_ROOT    $document_root;
@@ -99,8 +102,8 @@ server {
       # production | development | staging | testing
       fastcgi_param  GLEEZ_ENV development;
 
-      # In some systems this file called fastcgi_params, not fastcgi.conf
-      include          fastcgi.conf;
+      # In some systems this file called fastcgi.conf, not fastcgi_params
+      include        fastcgi_params;
   }
 
   # Handles the rewritten URLs to Gleez Controller
@@ -109,5 +112,4 @@ server {
   }
 
 }
-
 ```
